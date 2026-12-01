@@ -11,9 +11,16 @@
     "test:watch": "vitest",
     "description": "Invisibly seal documents so you can tell who a leaked copy came from. Everything runs in your browser.",
     "license": "MIT",
-    "repository": { "type": "git", "url": "git+https://github.com/Festuskipkoech/Phantom-Seal.git" },
-    "engines": { "node": ">=20.9.0" },
-    "scripts": { "start": "npx serve@latest out" }
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/Festuskipkoech/Phantom-Seal.git"
+    },
+    "engines": {
+      "node": ">=20.9.0"
+    },
+    "scripts": {
+      "start": "npx serve@latest out"
+    }
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -36,7 +43,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
