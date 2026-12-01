@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useState } from "react"
 import { MagnifyingGlassIcon, SpinnerIcon } from "@phosphor-icons/react"
 
 import { cn } from "@/lib/utils"
@@ -33,11 +33,11 @@ export function CheckFlow({
   const busy = state.status === "checking"
 
   // When the check ran, so a copied result carries the right date.
-  const checkedAt = useRef(new Date())
+  const [checkedAt, setCheckedAt] = useState(() => new Date())
 
   function run() {
     if (!file || proofFiles.length === 0 || busy) return
-    checkedAt.current = new Date()
+    setCheckedAt(new Date())
     onCheck(file, proofFiles)
   }
 
@@ -53,7 +53,7 @@ export function CheckFlow({
         outcome={state.outcome}
         documentName={file.name}
         proofCount={proofFiles.length}
-        checkedAt={checkedAt.current}
+        checkedAt={checkedAt}
         onCheckAnother={startOver}
         onStartOver={startOver}
         // Back to the form with everything still filled in.

@@ -1,9 +1,19 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import { WarningCircleIcon } from "@phosphor-icons/react"
 
 import { cryptoUnavailable } from "@/lib/secure-context"
+
+// The answer never changes while the page is open, so there is nothing to listen to.
+function subscribe() {
+  return () => {}
+}
+
+// The server cannot know, so it renders nothing and the browser fills it in.
+function serverSnapshot() {
+  return false
+}
 
 /**
  * Explains, before anything is tried, when this page can't seal or check
@@ -11,11 +21,7 @@ import { cryptoUnavailable } from "@/lib/secure-context"
  * Checked after the page loads, so server and browser output always match.
  */
 export function SecureWarning() {
-  const [blocked, setBlocked] = useState(false)
-
-  useEffect(() => {
-    setBlocked(cryptoUnavailable())
-  }, [])
+  const blocked = useSyncExternalStore(subscribe, cryptoUnavailable, serverSnapshot)
 
   if (!blocked) return null
 
